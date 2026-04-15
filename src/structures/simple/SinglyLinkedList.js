@@ -100,11 +100,34 @@ class SinglyLinkedList {
 		          this.head = previous;
 		      }
 
-  removeDuplicates() {
-    throw new Error(
-      "TODO RETO: Implementar removeDuplicates() en SinglyLinkedList."
-    );
-  }
+			  removeDuplicates() {
+			          if (!this.head || this.size <= 1) return 0;
+
+			          let removedCount = 0;
+			          let current = this.head;
+
+			          while (current !== null) {
+			              let runner = current;
+			              
+			              while (runner.next !== null) {
+			                  if (current.value === runner.next.value) {
+			                      let duplicate = runner.next;
+			                      runner.next = duplicate.next;
+			                      
+			                      if (duplicate === this.tail) {
+			                          this.tail = runner;
+			                      }
+			                      
+			                      this.size--;
+			                      removedCount++;
+			                  } else {
+			                      runner = runner.next;
+			                  }
+			              }
+			              current = current.next;
+			          }
+			          return removedCount;
+			      }
 
   size() {
     return this._size;
