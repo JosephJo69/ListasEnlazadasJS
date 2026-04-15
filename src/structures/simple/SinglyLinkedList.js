@@ -81,11 +81,24 @@ class SinglyLinkedList {
 	          return count;
 	      }
 
-  reverseInPlace() {
-    throw new Error(
-      "TODO RETO: Implementar reverseInPlace() en SinglyLinkedList."
-    );
-  }
+		  reverseInPlace() {
+		          if (!this.head || !this.head.next) return;
+
+		          let previous = null;
+		          let current = this.head;
+		          let next = null;
+
+		          this.tail = this.head; 
+
+		          while (current !== null) {
+		              next = current.next;
+		              current.next = previous;
+		              previous = current;
+		              current = next;
+		          }
+
+		          this.head = previous;
+		      }
 
   removeDuplicates() {
     throw new Error(
