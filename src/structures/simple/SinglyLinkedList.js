@@ -54,10 +54,16 @@ class SinglyLinkedList {
   }
 
   countOccurrences(value) {
-    throw new Error(
-      "TODO RETO: Implementar countOccurrences(value) en SinglyLinkedList."
-    );
-  }
+          let count = 0;
+          let current = this.head;
+          while (current !== null) {
+              if (current.value === value) {
+                  count++;
+              }
+              current = current.next;
+          }
+          return count;
+      }
 
   clean() {
     throw new Error("TODO RETO: Implementar clean() en SinglyLinkedList.");
