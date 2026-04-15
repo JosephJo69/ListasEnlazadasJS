@@ -65,9 +65,21 @@ class SinglyLinkedList {
           return count;
       }
 
-  clean() {
-    throw new Error("TODO RETO: Implementar clean() en SinglyLinkedList.");
-  }
+	  clean() {
+	          let count = this.size;
+	          let current = this.head;
+	          
+	          while (current !== null) {
+	              let nextNode = current.next;
+	              current.next = null; 
+	              current = nextNode;
+	          }
+
+	          this.head = null;
+	          this.tail = null;
+	          this.size = 0;
+	          return count;
+	      }
 
   reverseInPlace() {
     throw new Error(
